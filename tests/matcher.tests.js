@@ -196,6 +196,60 @@
       assertEqual('robust: "' + pair[0] + '"', r.card ? r.card.id : 'none', pair[1]);
     });
 
+    /*
+     * Negation: "Nem kell az útlevél" means the clerk does NOT need the
+     * document. The matcher scores keywords, and negation is not one, so it
+     * told the user to hand the document over, with high confidence. The
+     * right answer names no document, says it is not needed, and suggests
+     * asking which document they need instead. Real matcher, real corpus.
+     */
+    var notNeeded = [
+      'Nem kell a lakcímkártya.',
+      'Nem kell a lakcímkártyája.',
+      'A lakcímkártyára nincs szükség.',
+      'Nem kell az útlevél.',
+      'Az útlevelére nincs szükség.',
+      'Nem kell a tartózkodási engedély.',
+      'A tartózkodási engedélyére nincs szükség.',
+      'Nem kell a TAJ kártya.',
+      'A TAJ kártyájára nincs szükség.',
+      'Nem kell az adóazonosító jel.',
+      'Az adóazonosító jelére nincs szükség.',
+      'Nem kell a telefonszáma.',
+      'A telefonszámára nincs szükség.'
+    ];
+    /* "check this" is accepted as well as "confident": tax ID and phone
+     * number reach the right card at 0.50, because their request cards
+     * carry long keyword lists and the not-needed cards copy them. What
+     * matters is the content: not needed, and no document named. */
+    notNeeded.forEach(function (phrase) {
+      var r = M.match(phrase, index);
+      var c = r.card;
+      assert('not needed: "' + phrase + '" says it is not needed and names no document',
+        c && r.status !== 'unknown' && !c.en_doc && !c.ru_doc &&
+          /not needed/i.test(c.en_meaning || ''),
+        'resolved to ' + (c ? c.id : 'none') + ' (' + r.status + ', ' +
+        r.score.toFixed(2) + '), document: ' + ((c && c.en_doc) || 'none'));
+    });
+
+    /* The requests themselves must keep resolving to their own card after
+     * any fix. (Card only, not status: "Mi a telefonszáma?" was already
+     * "uncertain" before this change.) */
+    var stillAsked = [
+      ['Kérem a lakcímkártyáját.', 'imm_address_card'],
+      ['Kérem az útlevelét.', 'imm_passport'],
+      ['Van tartózkodási engedélye?', 'imm_residence_permit'],
+      ['Van TAJ kártyája?', 'clinic_taj'],
+      ['Van adóazonosító jele?', 'bank_tax_id'],
+      ['Mi a telefonszáma?', 'imm_contact']
+    ];
+    stillAsked.forEach(function (pair) {
+      var r = M.match(pair[0], index);
+      assert('still asks: "' + pair[0] + '" resolves to ' + pair[1],
+        r.card && r.card.id === pair[1],
+        'resolved to ' + (r.card ? r.card.id : 'none') + ' (' + r.status + ')');
+    });
+
     /* ---------------------------------------------------------------- */
     /* 7. Refusal: the behaviour the product depends on                  */
     /* ---------------------------------------------------------------- */

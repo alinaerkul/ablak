@@ -57,6 +57,34 @@ window.ABLAK_PHRASES = [
     risk: 'low'
   },
   {
+    id: 'imm_passport_not_needed',
+    scenario: 'immigration',
+    hu: 'Nem kell az útlevél.',
+    variants: [
+      'Nem kell az útlevele.',
+      'Az útlevelére nincs szükség.',
+      'Útlevél nem szükséges.',
+      'Az útlevelét nem kérem.'
+    ],
+    /* "Not needed" card. Its keywords are a copy of the request card's
+     * keywords, so both get the same keyword credit and the wording
+     * (n-grams) decides between "please give" and "not needed". Fewer
+     * keywords here would win every request; 'nem'/'kell' as keywords
+     * pulled unrelated phrases ("Ez nem elég, kell még…") onto it.
+     * Keep the two lists identical when either changes. */
+    keywords: ['útlevél', 'útlevelét', 'személyi', 'igazolvány'],
+    ru_meaning: 'Говорят, что паспорт не нужен.',
+    ru_action: 'Не доставайте его. Лучше спросите, какой документ им нужен.',
+    reply_hu: 'Rendben. Akkor milyen dokumentumra van szüksége?',
+    reply_ru: 'Хорошо. Тогда какой документ вам нужен?',
+    ru_doc: null,
+    en_meaning: 'They are saying your passport is not needed.',
+    en_action: 'Keep it in your folder. It is better to ask which document they need instead.',
+    reply_en: 'All right. Which document do you need, then?',
+    en_doc: null,
+    risk: 'low'
+  },
+  {
     id: 'imm_address_card',
     scenario: 'immigration',
     hu: 'Kérem a lakcímkártyáját.',
@@ -81,6 +109,30 @@ window.ABLAK_PHRASES = [
     risk: 'low'
   },
   {
+    id: 'imm_address_card_not_needed',
+    scenario: 'immigration',
+    hu: 'Nem kell a lakcímkártya.',
+    variants: [
+      'Nem kell a lakcímkártyája.',
+      'A lakcímkártyára nincs szükség.',
+      'Lakcímkártya nem szükséges.',
+      'A lakcímkártyát nem kérem.'
+    ],
+    /* "Not needed" card: keywords copied from imm_address_card (see the
+     * comment on imm_passport_not_needed). Keep the two lists identical. */
+    keywords: ['lakcímkártya', 'lakcímkártyáját', 'lakcímkártyája'],
+    ru_meaning: 'Говорят, что lakcímkártya не нужна.',
+    ru_action: 'Не доставайте её. Лучше спросите, какой документ им нужен.',
+    reply_hu: 'Rendben. Akkor milyen dokumentumra van szüksége?',
+    reply_ru: 'Хорошо. Тогда какой документ вам нужен?',
+    ru_doc: null,
+    en_meaning: 'They are saying the lakcímkártya (address card) is not needed.',
+    en_action: 'Keep it in your folder. It is better to ask which document they need instead.',
+    reply_en: 'All right. Which document do you need, then?',
+    en_doc: null,
+    risk: 'low'
+  },
+  {
     id: 'imm_residence_permit',
     scenario: 'immigration',
     hu: 'Van tartózkodási engedélye?',
@@ -99,6 +151,27 @@ window.ABLAK_PHRASES = [
     en_action: 'Hand over your residence permit card. If it is being renewed, show the receipt proving your application is in progress.',
     reply_en: 'Yes, here you are. My application is in progress.',
     en_doc: 'Residence permit',
+    risk: 'low'
+  },
+  {
+    id: 'imm_residence_permit_not_needed',
+    scenario: 'immigration',
+    hu: 'Nem kell a tartózkodási engedély.',
+    variants: [
+      'Nem kell a tartózkodási engedélye.',
+      'A tartózkodási engedélyére nincs szükség.',
+      'Tartózkodási engedély nem szükséges.'
+    ],
+    keywords: ['tartózkodási', 'engedély', 'engedélye', 'kártyáját'],
+    ru_meaning: 'Говорят, что вид на жительство (tartózkodási engedély) не нужен.',
+    ru_action: 'Не доставайте его. Лучше спросите, какой документ им нужен.',
+    reply_hu: 'Rendben. Akkor milyen dokumentumra van szüksége?',
+    reply_ru: 'Хорошо. Тогда какой документ вам нужен?',
+    ru_doc: null,
+    en_meaning: 'They are saying your residence permit (tartózkodási engedély) is not needed.',
+    en_action: 'Keep it in your folder. It is better to ask which document they need instead.',
+    reply_en: 'All right. Which document do you need, then?',
+    en_doc: null,
     risk: 'low'
   },
   {
@@ -403,6 +476,26 @@ window.ABLAK_PHRASES = [
     risk: 'medium'
   },
   {
+    id: 'imm_phone_not_needed',
+    scenario: 'immigration',
+    hu: 'Nem kell a telefonszáma.',
+    variants: [
+      'A telefonszámára nincs szükség.',
+      'Telefonszám nem szükséges.'
+    ],
+    keywords: ['telefonszáma', 'telefonszám', 'email', 'e-mail', 'címét', 'címe', 'elérhetőségét'],
+    ru_meaning: 'Говорят, что номер телефона не нужен.',
+    ru_action: 'Его не нужно называть. Если непонятно, что нужно вместо него, спросите.',
+    reply_hu: 'Rendben. Akkor mire van még szüksége?',
+    reply_ru: 'Хорошо. Что ещё вам нужно?',
+    ru_doc: null,
+    en_meaning: 'They are saying your phone number is not needed.',
+    en_action: 'You do not need to give it. If you are not sure what they need instead, ask.',
+    reply_en: 'All right. What else do you need, then?',
+    en_doc: null,
+    risk: 'low'
+  },
+  {
     id: 'imm_by_post',
     scenario: 'immigration',
     hu: 'Postán küldjük ki a kártyát.',
@@ -535,6 +628,27 @@ window.ABLAK_PHRASES = [
     en_action: 'This is the adókártya from the tax office (NAV). If you do not have one, say so and ask whether the account can be opened without it.',
     reply_en: 'Yes, here is my tax card.',
     en_doc: 'Adókártya (tax card)',
+    risk: 'low'
+  },
+  {
+    id: 'bank_tax_id_not_needed',
+    scenario: 'bank',
+    hu: 'Nem kell az adóazonosító jel.',
+    variants: [
+      'Nem kell az adóazonosító jele.',
+      'Az adóazonosító jelére nincs szükség.',
+      'Adóazonosító nem szükséges.'
+    ],
+    keywords: ['adóazonosító', 'jele', 'jelét', 'adókártyája', 'adószámát', 'adószám'],
+    ru_meaning: 'Говорят, что налоговый номер (adóazonosító jel) не нужен.',
+    ru_action: 'Не доставайте карточку. Лучше спросите, какой документ им нужен.',
+    reply_hu: 'Rendben. Akkor milyen dokumentumra van szüksége?',
+    reply_ru: 'Хорошо. Тогда какой документ вам нужен?',
+    ru_doc: null,
+    en_meaning: 'They are saying your tax ID (adóazonosító jel) is not needed.',
+    en_action: 'Keep it in your folder. It is better to ask which document they need instead.',
+    reply_en: 'All right. Which document do you need, then?',
+    en_doc: null,
     risk: 'low'
   },
   {
@@ -708,6 +822,27 @@ window.ABLAK_PHRASES = [
     en_action: 'If you have no TAJ card, show your student insurance and say so straight away.',
     reply_en: 'I do not have a TAJ card, but I have insurance — here is the certificate.',
     en_doc: 'TAJ card / proof of insurance',
+    risk: 'low'
+  },
+  {
+    id: 'clinic_taj_not_needed',
+    scenario: 'clinic',
+    hu: 'Nem kell a TAJ kártya.',
+    variants: [
+      'Nem kell a TAJ kártyája.',
+      'A TAJ kártyájára nincs szükség.',
+      'TAJ kártya nem szükséges.'
+    ],
+    keywords: ['taj', 'kártyája', 'kártyáját', 'társadalombiztosítási', 'szám'],
+    ru_meaning: 'Говорят, что TAJ-карта не нужна.',
+    ru_action: 'Не доставайте её. Лучше спросите, какой документ им нужен.',
+    reply_hu: 'Rendben. Akkor milyen dokumentumra van szüksége?',
+    reply_ru: 'Хорошо. Тогда какой документ вам нужен?',
+    ru_doc: null,
+    en_meaning: 'They are saying your TAJ card is not needed.',
+    en_action: 'Keep it in your folder. It is better to ask which document they need instead.',
+    reply_en: 'All right. Which document do you need, then?',
+    en_doc: null,
     risk: 'low'
   },
   {
